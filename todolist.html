@@ -1,0 +1,59 @@
+
+     <!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TO DO LIST</title>
+    <link rel="stylesheet" href="todolist.css">
+  </head>
+  <body>
+    <div class="to_do_list">
+      <h2>TO DO LIST</h2>
+      <div class="input-box">
+        <input type="text" id="task" placeholder="Enter task">
+        <button id="addBtn">Add</button>
+      </div>
+      <ul id="taskList"></ul>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <script>
+      $(document).ready(function () {
+
+       
+        $("#addBtn").click(function () {
+          let task = $("#task").val();
+          if (task.trim() != "") {
+            $("#taskList").append(
+              '<li class="list">' +
+                '<span class="task-text">' + task + '</span>' +
+                '<span class="check"></span>' +
+                '<button class="deleteBtn">🗑️</button>' +
+              '</li>'
+            );
+            $("#task").val("");
+          }
+        });
+
+        
+        $("#task").keydown(function (e) {
+          if (e.key === "Enter") $("#addBtn").click();
+        });
+
+        
+        $(document).on("click", ".list", function () {
+          $(this).children(".check").toggleClass("right");
+          $(this).children(".task-text").toggleClass("done");
+        });
+
+        $(document).on("click", ".deleteBtn", function (e) {
+          e.stopPropagation(); 
+          $(this).closest("li").remove();
+        });
+
+      });
+    </script>
+  </body>
+</html>
